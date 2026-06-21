@@ -13,9 +13,11 @@
   price: document.getElementById("stock-price"),
   change: document.getElementById("price-change"),
   description: document.getElementById("company-desc"),
-  website: document.getElementById("company-website")
+  website: document.getElementById("company-website"),
+  chartCanvas: document.getElementById("stock-chart")
 };
 
+let chartInstance = null;
 export function getElements() { return elements; }
 
 export function showLoader(visible) {
@@ -62,4 +64,31 @@ export function renderCompanyProfile(profile) {
       elements.website.style.display = "none";
     }
   }
+}
+
+export function renderChart(historyData) {
+  if (!elements.chartCanvas) return;
+  const context = elements.chartCanvas.getContext("2d");
+  if (chartInstance) chartInstance.destroy();
+  const data = [...historyData.historical].reverse();
+  const labels = data.map(item => item.date);
+  const prices = data.map(item => item.close);
+  chartInstance = new Chart(context, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Closing Price",
+        data: prices,
+        borderColor: "#3b82f6",
+        backgroundColor: "rgba(59, 130, 246, 0.1)",
+        fill: true,
+        tension: 0.1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
 }

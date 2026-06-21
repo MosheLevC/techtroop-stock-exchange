@@ -1,5 +1,5 @@
-﻿import { searchStocks, getCompanyProfile } from "./model.js";
-import { getElements, renderSearchResults, showLoader, renderCompanyProfile } from "./view.js";
+﻿import { searchStocks, getCompanyProfile, getStockHistory } from "./model.js";
+import { getElements, renderSearchResults, showLoader, renderCompanyProfile, renderChart } from "./view.js";
 
 async function handleSearch(query) {
   showLoader(true);
@@ -21,6 +21,15 @@ async function loadCompanyPage() {
   try {
     const profile = await getCompanyProfile(symbol);
     renderCompanyProfile(profile);
+    
+    try {
+      const history = await getStockHistory(symbol);
+      if (history && history.historical && history.historical.length > 0) {
+        renderChart(history);
+      }
+    } catch (chartError) {
+      console.warn(chartError);
+    }
   } catch (err) {
     console.error(err);
   } finally {

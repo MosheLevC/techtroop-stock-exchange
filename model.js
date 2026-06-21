@@ -34,3 +34,16 @@ export async function getCompanyProfile(symbol) {
     throw error;
   }
 }
+
+export async function getStockHistory(symbol) {
+  const sym = symbol.trim().toUpperCase();
+  try {
+    const response = await axios.get(`https://financialmodelingprep.com/stable/historical-price-eod/light?symbol=${sym}&apikey=${API_KEY}`);
+    const raw = response.data || [];
+    const points = raw.slice(0, 30).map(item => ({ date: item.date, close: item.price || 0.0 }));
+    return { symbol: sym, historical: points };
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}

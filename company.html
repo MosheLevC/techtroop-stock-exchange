@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Company Profile</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="controller.js"></script>
   </head>
   <body id="company-page">
@@ -37,6 +38,12 @@
             <h3>About the Company</h3>
             <p id="company-desc">---</p>
             <a id="company-website" href="" target="_blank">Visit Website &rarr;</a>
+          </div>
+          <div class="chart-section">
+            <h3>Stock Price History (30 Days)</h3>
+            <div class="chart-container">
+              <canvas id="stock-chart"></canvas>
+            </div>
           </div>
         </div>
       </main>
