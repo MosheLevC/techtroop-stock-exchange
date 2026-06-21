@@ -37,7 +37,22 @@ export function renderSearchResults(stocks) {
   elements.resultsContainer.classList.remove("hidden");
   stocks.forEach(stock => {
     const li = document.createElement("li");
-    li.innerHTML = `<a href="company.html?symbol=${stock.symbol}"><strong>${stock.symbol}</strong> - ${stock.name}</a>`;
+    li.className = "stock-item";
+    const isUp = stock.changesPercentage >= 0;
+    const changeClass = isUp ? "up" : "down";
+    const changeSign = isUp ? "+" : "";
+    li.innerHTML = `
+      <a href="company.html?symbol=${stock.symbol}">
+        <img class="logo-img" src="${stock.image}" alt="" onerror="this.style.display='none'">
+        <div class="info">
+          <strong>${stock.symbol}</strong> - ${stock.name}
+        </div>
+        <div class="metrics">
+          <span>$${stock.price.toFixed(2)}</span>
+          <span class="${changeClass}">${changeSign}${stock.changesPercentage.toFixed(2)}%</span>
+        </div>
+      </a>
+    `;
     elements.resultsList.appendChild(li);
   });
 }

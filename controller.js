@@ -1,4 +1,4 @@
-﻿import { searchStocks, getCompanyProfile, getStockHistory } from "./model.js";
+﻿import { getSearchResultsWithDetails, getCompanyProfile, getStockHistory } from "./model.js";
 import { getElements, renderSearchResults, showLoader, renderCompanyProfile, renderChart } from "./view.js";
 
 const debounce = (func, delay) => {
@@ -14,7 +14,7 @@ const debounce = (func, delay) => {
 async function handleSearch(query) {
   showLoader(true);
   try {
-    const data = await searchStocks(query);
+    const data = await getSearchResultsWithDetails(query);
     renderSearchResults(data);
   } catch (err) {
     console.error(err);

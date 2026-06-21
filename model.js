@@ -47,3 +47,44 @@ export async function getStockHistory(symbol) {
     throw error;
   }
 }
+
+export async function getBulkProfiles(symbolsArray) {
+  if (symbolsArray.length === 0) return [];
+  try {
+    const response = await axios.get(`https://financialmodelingprep.com/stable/profile?symbol=${symbolsArray.join(",")}&apikey=${API_KEY}`);
+    const raw = response.data || [];
+    return raw.map(item => ({
+      symbol: item.symbol || "",
+      companyName: item.companyName || "",
+      price: item.price || 0.0,
+      changesPercentage: item.changePercentage || 0.0,
+      image: item.image || ""
+    }));
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+export async function getSearchResultsWithDetails(query) {
+  const results = await searchStocks(query);
+  if (results.length === 0) return [];
+  const symbols = results.slice(0, 10).map(r => r.symbol);
+  
+  try {
+    const profiles = await getBulkProfiles(symbols);
+    return results.map(item => {
+      const prof = profiles.find(p => p.symbol.toUpperCase() === item.symbol.toUpperCase());
+      return {
+        symbol: item.symbol,
+        name: item.name || (prof ? prof.companyName : ""),
+        price: prof ? prof.price : 0.0,
+        changesPercentage: prof ? prof.changesPercentage : 0.0,
+        image: prof ? prof.image : ""
+      };
+    });
+  } catch (err) {
+    console.error(err);
+    return results.map(r => ({ symbol: r.symbol, name: r.name, price: 0, changesPercentage: 0, image: "" }));
+  }
+}
