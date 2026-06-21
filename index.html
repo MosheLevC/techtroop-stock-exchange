@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,16 +12,26 @@
       <header>
         <h1>Stock Exchange Search</h1>
       </header>
+
       <main>
         <div class="search-box">
-          <input type="text" id="search-input" placeholder="Search Nasdaq stocks (e.g. AAPL)..." autofocus />
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search Nasdaq stocks (e.g. AAPL)..."
+            autofocus
+          />
           <button id="search-btn">Search</button>
         </div>
+
         <div id="loader" class="hidden">Loading data, please wait...</div>
+        <div id="error-message" class="hidden"></div>
+
         <div id="results-container" class="hidden">
           <h2>Results</h2>
           <ul id="results-list"></ul>
         </div>
+
         <div id="empty-state">
           <p>Type a stock symbol or name to search.</p>
         </div>
