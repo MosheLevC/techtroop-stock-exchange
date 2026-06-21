@@ -13,3 +13,24 @@ export async function searchStocks(query) {
     return [];
   }
 }
+
+export async function getCompanyProfile(symbol) {
+  const sym = symbol.trim().toUpperCase();
+  try {
+    const response = await axios.get(`https://financialmodelingprep.com/stable/profile?symbol=${sym}&apikey=${API_KEY}`);
+    const data = response.data?.[0];
+    if (!data) throw new Error("No profile data");
+    return {
+      symbol: data.symbol || sym,
+      companyName: data.companyName || "",
+      price: data.price || 0.0,
+      changesPercentage: data.changePercentage || 0.0,
+      image: data.image || "",
+      description: data.description || "",
+      website: data.website || ""
+    };
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}

@@ -4,7 +4,13 @@
   searchBtn: document.getElementById("search-btn"),
   resultsContainer: document.getElementById("results-container"),
   resultsList: document.getElementById("results-list"),
-  emptyState: document.getElementById("empty-state")
+  emptyState: document.getElementById("empty-state"),
+  
+  companyDetails: document.getElementById("company-details"),
+  logo: document.getElementById("company-logo"),
+  name: document.getElementById("company-name"),
+  symbol: document.getElementById("company-symbol"),
+  description: document.getElementById("company-desc")
 };
 
 export function getElements() { return elements; }
@@ -29,4 +35,13 @@ export function renderSearchResults(stocks) {
     li.innerHTML = `<a href="company.html?symbol=${stock.symbol}"><strong>${stock.symbol}</strong> - ${stock.name}</a>`;
     elements.resultsList.appendChild(li);
   });
+}
+
+export function renderCompanyProfile(profile) {
+  if (!elements.companyDetails) return;
+  elements.companyDetails.classList.remove("hidden");
+  if (elements.logo) elements.logo.src = profile.image;
+  if (elements.name) elements.name.textContent = profile.companyName;
+  if (elements.symbol) elements.symbol.textContent = profile.symbol;
+  if (elements.description) elements.description.textContent = profile.description;
 }

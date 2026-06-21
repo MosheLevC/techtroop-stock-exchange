@@ -1,5 +1,5 @@
-﻿import { searchStocks } from "./model.js";
-import { getElements, renderSearchResults, showLoader } from "./view.js";
+﻿import { searchStocks, getCompanyProfile } from "./model.js";
+import { getElements, renderSearchResults, showLoader, renderCompanyProfile } from "./view.js";
 
 async function handleSearch(query) {
   showLoader(true);
@@ -13,7 +13,29 @@ async function handleSearch(query) {
   }
 }
 
+async function loadCompanyPage() {
+  const params = new URLSearchParams(window.location.search);
+  const symbol = params.get("symbol");
+  if (!symbol) return;
+  showLoader(true);
+  try {
+    const profile = await getCompanyProfile(symbol);
+    renderCompanyProfile(profile);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    showLoader(false);
+  }
+}
+
 const elements = getElements();
-elements.searchBtn?.addEventListener("click", () => {
-  handleSearch(elements.searchInput.value);
-});
+const isSearchPage = document.getElementById("search-page") !== null;
+const isCompanyPage = document.getElementById("company-page") !== null;
+
+if (isSearchPage) {
+  elements.searchBtn?.addEventListener("click", () => {
+    handleSearch(elements.searchInput.value);
+  });
+} else if (isCompanyPage) {
+  loadCompanyPage();
+}
