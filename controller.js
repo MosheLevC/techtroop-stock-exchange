@@ -1,9 +1,16 @@
 ﻿import { searchStocks } from "./model.js";
-import { getElements, renderSearchResults } from "./view.js";
+import { getElements, renderSearchResults, showLoader } from "./view.js";
 
 async function handleSearch(query) {
-  const data = await searchStocks(query);
-  renderSearchResults(data);
+  showLoader(true);
+  try {
+    const data = await searchStocks(query);
+    renderSearchResults(data);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    showLoader(false);
+  }
 }
 
 const elements = getElements();

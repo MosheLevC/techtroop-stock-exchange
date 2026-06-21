@@ -1,4 +1,5 @@
 ﻿const elements = {
+  loader: document.getElementById("loader"),
   searchInput: document.getElementById("search-input"),
   searchBtn: document.getElementById("search-btn"),
   resultsContainer: document.getElementById("results-container"),
@@ -7,6 +8,12 @@
 };
 
 export function getElements() { return elements; }
+
+export function showLoader(visible) {
+  if (!elements.loader) return;
+  if (visible) elements.loader.classList.remove("hidden");
+  else elements.loader.classList.add("hidden");
+}
 
 export function renderSearchResults(stocks) {
   if (!elements.resultsList) return;
