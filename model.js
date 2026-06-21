@@ -1,5 +1,6 @@
 ﻿import axios from "./node_modules/axios/dist/esm/axios.js";
-const API_KEY = "vcgDFNf4QFRHvXBpcN50gEx3K3jTphyc";
+import { FMP_API_KEY } from "./config.js";
+const API_KEY = FMP_API_KEY;
 
 export async function searchStocks(query) {
   const q = query.trim().toUpperCase();
