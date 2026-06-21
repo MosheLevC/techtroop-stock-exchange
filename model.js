@@ -71,8 +71,16 @@ export async function getSearchResultsWithDetails(query) {
   if (results.length === 0) return [];
   const symbols = results.slice(0, 10).map(r => r.symbol);
   
+  const chunks = [];
+  const chunkSize = 3;
+  for (let i = 0; i < symbols.length; i += chunkSize) {
+    chunks.push(symbols.slice(i, i + chunkSize));
+  }
+  
   try {
-    const profiles = await getBulkProfiles(symbols);
+    const chunkPromises = chunks.map(chunk => getBulkProfiles(chunk));
+    const resultsArray = await Promise.all(chunkPromises);
+    const profiles = resultsArray.flat();
     return results.map(item => {
       const prof = profiles.find(p => p.symbol.toUpperCase() === item.symbol.toUpperCase());
       return {
