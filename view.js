@@ -10,7 +10,10 @@
   logo: document.getElementById("company-logo"),
   name: document.getElementById("company-name"),
   symbol: document.getElementById("company-symbol"),
-  description: document.getElementById("company-desc")
+  price: document.getElementById("stock-price"),
+  change: document.getElementById("price-change"),
+  description: document.getElementById("company-desc"),
+  website: document.getElementById("company-website")
 };
 
 export function getElements() { return elements; }
@@ -44,4 +47,19 @@ export function renderCompanyProfile(profile) {
   if (elements.name) elements.name.textContent = profile.companyName;
   if (elements.symbol) elements.symbol.textContent = profile.symbol;
   if (elements.description) elements.description.textContent = profile.description;
+  if (elements.price) elements.price.textContent = `$${profile.price.toFixed(2)}`;
+  if (elements.change) {
+    const isUp = profile.changesPercentage >= 0;
+    const sign = isUp ? "+" : "";
+    elements.change.textContent = `${sign}${profile.changesPercentage.toFixed(2)}%`;
+    elements.change.className = isUp ? "up" : "down";
+  }
+  if (elements.website) {
+    if (profile.website) {
+      elements.website.href = profile.website;
+      elements.website.style.display = "inline-block";
+    } else {
+      elements.website.style.display = "none";
+    }
+  }
 }
