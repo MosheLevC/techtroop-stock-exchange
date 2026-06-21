@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Profile</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="controller.js"></script>
+  </head>
+  <body id="company-page">
+    <div class="container">
+      <header>
+        <a href="index.html" class="back-link">&larr; Back to Search</a>
+        <h1>Company Profile</h1>
+      </header>
+      <main>
+        <div id="loader">Loading company details...</div>
+        <div id="company-details" class="hidden">
+          <div class="profile-header">
+            <img id="company-logo" src="" alt="Logo" />
+            <div>
+              <h2 id="company-name">---</h2>
+              <span id="company-symbol">---</span>
+            </div>
+          </div>
+          <div class="description-section">
+            <h3>About the Company</h3>
+            <p id="company-desc">---</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
