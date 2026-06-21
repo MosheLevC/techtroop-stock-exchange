@@ -1,0 +1,68 @@
+﻿* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body {
+  background-color: #f0f2f5;
+  color: #1c1e21;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+  width: 100%;
+}
+header {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e4e6eb;
+  display: flex;
+  align-items: center;
+}
+header h1 {
+  font-size: 1.4rem;
+  color: #1c1e21;
+}
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+.search-box input {
+  flex: 1;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #e4e6eb;
+}
+.search-box button {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background-color: #1877f2;
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+#results-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e4e6eb;
+}
+#results-list {
+  list-style: none;
+}
+.hidden {
+  display: none !important;
+}
